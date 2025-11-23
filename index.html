@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yummy</title>
+    <link rel="shortcut icon" href="./logo/logo.png" type="image/x-icon">
+        <!-- Font awesome -->
+    <link rel="stylesheet" href="css/all.min.css">
+        <!-- Bootstrap css -->
+    <link rel="stylesheet" href="css/bootstrap.min.css">  
+        <!--  style css -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen position-fixed top-0 start-0 w-100 vh-100 d-flex justify-content-center align-items-center">
+        <i class="fa-solid fa-spinner fa-spin fa-5x text-white"></i>
+    </div>
+
+    <!-- Side Navigation -->
+    <nav class="side-navigation position-fixed d-flex">
+        <!-- Nav Header (White Strip) -->
+        <div class="nav-header bg-white d-flex flex-column justify-content-between align-items-center py-4">
+            <div class="logo-container">
+                <img src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/55bbbb6a-cc69-4e0a-8b2b-dee912d087a6-routeegy-github-io/assets/icons/logo-1.png" alt="Yummy Logo" class="logo">
+            </div>
+            
+            <button class="btn btn-link menu-toggle p-0" id="menuToggle">
+                <i class="fa-solid fa-align-justify fa-2x text-black open-close-icon"></i>
+            </button>
+            
+            <div class="nav-bottom-icons d-flex flex-column gap-3">
+                <i class="fa-solid fa-globe fa-lg text-black"></i>
+                <i class="fa-solid fa-share-nodes fa-lg text-black"></i>
+            </div>
+        </div>
+  <!-- Nav Tab (Dark Panel) -->
+    <div class="nav-tab d-flex flex-column justify-content-between" id="navTab">
+            <ul class="nav-links list-unstyled mb-0">
+                <li class="nav-item py-2 cursor-pointer" data-section="search">
+                    <span>Search</span>
+                </li>
+                <li class="nav-item py-2 cursor-pointer" data-section="categories">
+                    <span>Categories</span>
+                </li>
+                <li class="nav-item py-2 cursor-pointer" data-section="area">
+                    <span>Area</span>
+            </li>
+                <li class="nav-item py-2 cursor-pointer" data-section="ingredients">
+                    <span>Ingredients</span>
+                </li>
+                <li class="nav-item py-2 cursor-pointer" data-section="contact">
+                    <span>Contact Us</span>
+                </li>
+            </ul>
+
+            <div class="nav-footer">
+                <div class="social-icons d-flex gap-3 mb-3">
+                    <a href="#" class="text-white"><i class="fa-brands fa-facebook fa-lg"></i></a>
+                    <a href="#" class="text-white"><i class="fa-brands fa-twitter fa-lg"></i></a>
+                    <a href="#" class="text-white"><i class="fa-solid fa-globe fa-lg"></i></a>
+                </div>
+                <p class="copyright text-white-50 small mb-0">Copyright © 2019 All Rights Reserved.</p>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+<div class="main-wrapper">
+        <!-- Search Container -->
+   <section id="searchContainer" class="search-container container w-75 py-5" style="display: none;">
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <input 
+                        type="text" 
+                        id="searchByName" 
+                        class="form-control search-input" 
+                        placeholder="Search By Name..."
+                    >
+                </div>
+            <div class="col-md-6">
+                    <input 
+                        type="text" 
+                        id="searchByLetter" 
+                        class="form-control search-input" 
+                        placeholder="Search By First Letter..."
+                        maxlength="1"
+                    >
+                </div>
+            </div>
+        </section>
+
+  <!-- Main Content Area -->
+        <section class="main-content position-relative min-vh-100">
+            <!-- Inner Loading Screen -->
+            <div id="innerLoading" class="inner-loading-screen position-absolute top-0 start-0 w-100 h-100 d-none justify-content-center align-items-center">
+                <i class="fa-solid fa-spinner fa-spin fa-5x text-white"></i>
+            </div>
+<!-- Data Container -->
+            <div class="container py-5">
+                <div id="rowData" class="row g-4"></div>
+            </div>
+        </section>
+    </div>
+
+      <!-- Meal Details Modal -->
+<div class="modal fade" id="mealModal" tabindex="-1" aria-hidden="true">
+     <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+          <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Meal Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+              <div class="modal-body">
+                    <div id="mealDetails"></div>
+               </div>
+            </div>
+        </div>
+    </div>
+
+
+     <!-- main js-->
+    <script src="js/main.js"></script>
+     <!-- bootstrap js -->
+    <script src="js/bootstrap.bundle.min.js"></script>
+    
+</body>
+</html>
